@@ -1,6 +1,6 @@
 # Droplet vs. solenoid reward delivery
 
-Bench comparison of **Droplet**, the Neurotech Hub stepper-driven glass-syringe pump, against a gravity-fed solenoid valve for rodent water reward delivery. Each dispense was measured as a liquid column in 1 mm ID tubing. The findings are published as an interactive methods note on GitHub Pages from [`docs/`](docs/index.html).
+Bench comparison of **Droplet**, the Neurotech Hub stepper-driven glass-syringe pump, against a gravity-fed solenoid valve for rodent water reward delivery. Each dispense was measured as a liquid column in 1 mm ID tubing. The interactive methods note lives on GitHub Pages: **[neurotech-hub.github.io/Droplet](https://neurotech-hub.github.io/Droplet/)**, built from [`docs/`](docs/index.html).
 
 | | Droplet (48 microsteps) | Solenoid (20 ms) |
 |---|---|---|
