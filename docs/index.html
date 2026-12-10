@@ -305,7 +305,22 @@
   <p>Droplet's CV of <span data-r="droplet.stats.cv" data-f="pct"></span> at ~4.5&nbsp;&micro;L, on a 50&nbsp;mL-class barrel, is a large improvement over the solenoid on the same bench. Cruz et al. report single-trial CVs of roughly 5&ndash;14% across 0.33&ndash;10&nbsp;&micro;L with Hamilton 5 and 10&nbsp;mL glass syringes <a href="#ref-cruz">[1]</a>. The main difference between the two pumps is the syringe and the volume per step it sets, not the drive concept, so with a similarly sized glass syringe we expect similar single-trial results; Section 4's ~4.4% estimate for a 10&nbsp;mL barrel falls at the better end of their range. Droplet reaches this with a much shorter build: six printed parts and a handful of off-the-shelf components, against Cruz's acrylic plates, Hamilton-specific holders, and ~81-line mechanical BOM. Dedicated positive-displacement dispensers such as PipeJet (&lt;2% <a href="#ref-streule">[9]</a>) remain a separate engineering class. Like Cruz et al., we treat trial-resolved precision and within-session stability, rather than bulk accuracy, as the figures of merit for reward delivery.</p>
   <details class="fold">
     <summary>Drive and firmware compared with Cruz et al.</summary>
-    <p>The control approach is essentially the same in both pumps: open loop, a fixed step count per reward at a constant rate with no acceleration ramp, triggered on a rising edge. The differences are in the drive hardware. Droplet uses a TMC2209 in StealthChop rather than an A4988-class fixed-chopping driver, so it should run quieter, which matters for rodents' ultrasonic hearing (not measured here). Steps come from a hardware timer rather than a 0.5&nbsp;ms software tick, although step count, not timing, sets volume in both. Between dispenses Droplet holds the rotor at reduced current instead of disabling the driver after 30&nbsp;s of inactivity, so the rotor stays on its microstep position. The trade-off runs the other way on step size: Cruz et al.'s firmware dispenses in full steps by default, which avoids the microstep error suggested in Figure 5, while Droplet uses 1/64 microstepping for finer volume resolution. Cruz et al. also use physical limit switches, where Droplet relies on the ToF sensor.</p>
+    <p>The control logic is the same; the differences are in drive hardware. Droplet's driver should be quieter (relevant to rodent ultrasonic hearing, not measured here), while Cruz et al.'s full-step default avoids the microstep error suggested in Figure 5.</p>
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th></th><th>Droplet</th><th>Cruz et al.</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Control</td><td colspan="2">Open loop; fixed step count per reward at a constant rate, no ramp; rising-edge trigger</td></tr>
+        <tr><td>Step size</td><td>1/64 microstep</td><td>Full step by default</td></tr>
+        <tr><td>Driver</td><td>TMC2209, StealthChop</td><td>A4988-class, fixed chopping</td></tr>
+        <tr><td>Step timing</td><td>Hardware timer</td><td>0.5&nbsp;ms software tick</td></tr>
+        <tr><td>Between dispenses</td><td>Hold at reduced current</td><td>Full current, off after 30&nbsp;s idle</td></tr>
+        <tr><td>Travel limits</td><td>ToF sensor</td><td>Physical limit switches</td></tr>
+      </tbody>
+    </table>
+    </div>
   </details>
 
   <h3>5.5 Future improvements</h3>
