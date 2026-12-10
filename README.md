@@ -9,7 +9,7 @@ Bench comparison of **Droplet**, the Neurotech Hub stepper-driven glass-syringe 
 | CV | 14.3% | 46.0% |
 | Drift | none | -0.34 µL/trial (first fill) |
 
-The site also includes a literature comparison and the expected result of moving Droplet from the 28.77 mm barrel to a 10 mL (16.06 mm) glass barrel at the same reward volume.
+The site also includes a literature comparison and the expected result of moving Droplet from the 28.85 mm barrel to a 10 mL (16.06 mm) glass barrel at the same reward volume.
 
 ## Layout
 

@@ -38,7 +38,7 @@
 <!-- ===================================================== ABSTRACT -->
 <section id="abstract">
   <div class="abstract">
-    <p><b>Abstract.</b> Gravity-fed solenoid valves are the default reward-delivery hardware in rodent behavior, but the volume they deliver depends on reservoir pressure and line resistance rather than on a commanded displacement. We compared single-trial volumes from a 20&nbsp;ms solenoid pulse against <i>Droplet</i>, a stepper-driven syringe pump that uses a mid-grade all-glass 50&nbsp;mL-class syringe, measuring each dispense as a liquid column in 1&nbsp;mm inner-diameter tubing. Droplet delivered <span data-r="droplet.stats.mean" data-f="ul2"></span> per trial (CV <span data-r="droplet.stats.cv" data-f="pct"></span>, <span data-r="droplet.stats.n"></span> trials) with no detectable drift, reaching <span data-r="droplet.nominal.accuracy" data-f="pct"></span> of the volume predicted from the drive geometry. The solenoid delivered <span data-r="solenoid.stats.mean" data-f="ul2"></span> (CV <span data-r="solenoid.stats.cv" data-f="pct"></span>, <span data-r="solenoid.stats.n"></span> trials), with output falling steadily within each reservoir fill and partly recovering after a refill. Each Droplet dispense was less than one full motor step, and the residual variance showed exploratory periodic structure consistent with microstep positioning error. If that error is mechanical, a 10&nbsp;mL glass barrel (16.06&nbsp;mm vs. 28.77&nbsp;mm ID) delivering the same volume would be expected to cut the CV to roughly <span id="abs-cv10"></span>.</p>
+    <p><b>Abstract.</b> Gravity-fed solenoid valves are the default reward-delivery hardware in rodent behavior, but the volume they deliver depends on reservoir pressure and line resistance rather than on a commanded displacement. We compared single-trial volumes from a 20&nbsp;ms solenoid pulse against <i>Droplet</i>, a stepper-driven syringe pump that uses a mid-grade all-glass 50&nbsp;mL-class syringe, measuring each dispense as a liquid column in 1&nbsp;mm inner-diameter tubing. Droplet delivered <span data-r="droplet.stats.mean" data-f="ul2"></span> per trial (CV <span data-r="droplet.stats.cv" data-f="pct"></span>, <span data-r="droplet.stats.n"></span> trials) with no detectable drift. The solenoid delivered <span data-r="solenoid.stats.mean" data-f="ul2"></span> (CV <span data-r="solenoid.stats.cv" data-f="pct"></span>, <span data-r="solenoid.stats.n"></span> trials), with output falling steadily within each reservoir fill and partly recovering after a refill. Each Droplet dispense was less than one full motor step, and the residual variance showed exploratory periodic structure consistent with microstep positioning error. If that error is mechanical, a 10&nbsp;mL glass barrel (16.06&nbsp;mm vs. 28.85&nbsp;mm ID) delivering the same volume would be expected to cut the CV to roughly <span id="abs-cv10"></span>.</p>
   </div>
 
   <div class="keynums">
@@ -149,11 +149,15 @@
   </figure>
 
   <h3>2.2 Droplet syringe pump</h3>
-  <p>Droplet is a compact lead-screw pump. A NEMA&nbsp;17 pancake stepper (bipolar, 1.8&deg;, 1&nbsp;A, 17&nbsp;N&middot;cm, 23&nbsp;mm body; e.g. Stepperonline 17HE08-1004S) drives a Tr5&times;2 lead screw (5&nbsp;mm diameter, 2&nbsp;mm lead, 200&nbsp;mm length) through a 5&nbsp;mm flexible coupler. The carriage rides on two 5&nbsp;mm steel guide rods with linear bearings. The syringe is a mid-grade all-glass 50&nbsp;mL-class barrel (Gufastoe GF24112007, <span data-r="mechanics.barrel_id_50ml_mm"></span>&nbsp;mm ID). A square foam pad sits between the printed clamp and the glass so the barrel can be held without over-tightening; over-tightening can change the barrel dimensions, while too little clamp force lets it slip. Mechanical CAD is in <a href="https://a360.co/4k8qCy1">Fusion 360</a>; the parts list is in <a href="#hardware">Section 2.5</a>.</p>
+  <p>Droplet is a compact lead-screw pump. A NEMA&nbsp;17 pancake stepper (bipolar, 1.8&deg;, 1&nbsp;A, 17&nbsp;N&middot;cm, 23&nbsp;mm body; e.g. Stepperonline 17HE08-1004S) drives a Tr5&times;2 lead screw (5&nbsp;mm diameter, 2&nbsp;mm lead, 200&nbsp;mm length) through a 5&nbsp;mm flexible coupler. The carriage rides on two 5&nbsp;mm steel guide rods with linear bearings. The syringe is a mid-grade all-glass 50&nbsp;mL-class barrel (Gufastoe GF24112007, <span data-r="mechanics.barrel_id_50ml_mm"></span>&nbsp;mm ID). A square foam pad sits between the printed clamp and the glass so the barrel can be held without over-tightening; over-tightening can change the barrel dimensions, while too little clamp force lets it slip. Mechanical CAD is in <a href="https://a360.co/4k8qCy1">Fusion 360</a>; the parts list is in <a href="#hardware">Section 2.5</a>. Printed parts are PLA with 4 walls and cubic infill. Travel limits are protected by a time-of-flight distance sensor (VL53L4CD) that reads plunger position, so retract and purge moves stop before the carriage reaches either end.</p>
+  <figure>
+    <img src="assets/hub_2026-12-10-11.46.16.png" alt="3D render of the Droplet syringe pump: syringe clamps, plunger carriage on guide rods and lead screw, and motor mount with stepper, coupler, and distance sensor">
+    <figcaption><b>Figure 2.</b> Droplet mechanical design (render; some parts shown at 50% transparency). The stepper and flexible coupler at right turn the Tr5&times;2 lead screw, which drives the plunger carriage along two guide rods on linear bearings. The VL53L4CD distance sensor sits on the motor mount.</figcaption>
+  </figure>
   <p>Motion was commanded by a StepScreen board (Feather M0 with a TMC2209 driver in StealthChop, 600&nbsp;mA run current) running the <a href="https://github.com/Neurotech-Hub/StepScreen-Arduino/tree/main/examples/SyringePump">SyringePump</a> firmware at 1/<span data-r="droplet.nominal.microsteps"></span> microstepping. Each reward was a <span data-r="droplet.nominal.steps"></span>-microstep move issued over USB serial and executed at a constant 2000&nbsp;microsteps/s with no acceleration ramp. The firmware's built-in &micro;L-to-step table was not used. Trials were spaced ~10&nbsp;s apart and run at room temperature. The nominal dispense follows from the geometry:</p>
   <div class="equation">
     travel = 48 / (200 &times; 64) &times; 2&nbsp;mm = <span data-r="droplet.nominal.travel_mm" data-f="f4"></span>&nbsp;mm<br>
-    V<sub>nominal</sub> = travel &times; &pi;(28.77/2)&sup2; = <span data-r="droplet.nominal.nominal_ul" data-f="ul3"></span>
+    V<sub>nominal</sub> = travel &times; &pi;(28.85/2)&sup2; = <span data-r="droplet.nominal.nominal_ul" data-f="ul3"></span>
     &nbsp;&nbsp;(<span data-r="mechanics.ul_per_ustep_50ml" data-f="f4"></span>&nbsp;&micro;L per microstep)
   </div>
   <p>Each dispense is therefore <span data-r="droplet.nominal.full_steps_per_dispense" data-f="f2"></span> of a full motor step (10&nbsp;&micro;m of plunger travel per full step on the Tr5&times;2).</p>
@@ -176,27 +180,30 @@
 
   <h3 id="hardware">2.5 Hardware and bill of materials</h3>
   <p>The mechanical design is intentionally small: six 3D-printed parts, off-the-shelf rods, bearings, and a glass syringe. CAD is shared as a <a href="https://a360.co/4k8qCy1">Fusion 360 model</a>; the same table is kept in the repository at <code>hardware/BOM.md</code>. Cruz et al.'s Extended Data mechanical package is much larger (acrylic plates, many custom prints, Hamilton-specific holders, end-stop assemblies, and an 81-line fastener BOM). Droplet trades that build complexity for a mid-grade large-volume glass syringe and a short COTS parts list. Control is the existing open-source StepScreen board; the BOM below is mechanical only.</p>
-  <div class="table-wrap">
-  <table>
-    <thead>
-      <tr><th>Item</th><th>Spec</th><th class="num">Qty</th><th>Notes</th><th>Link</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>All-glass syringe</td><td>Gufastoe GF24112007, ~50&nbsp;mL, 28.77&nbsp;mm ID</td><td class="num">1</td><td>~&#36;10 mid-grade glass</td><td><a href="https://a.co/d/0b6s0TLs">Amazon</a></td></tr>
-      <tr><td>Stepper motor</td><td>NEMA&nbsp;17 pancake, 1.8&deg;, 1&nbsp;A, 17&nbsp;N&middot;cm, 23&nbsp;mm body</td><td class="num">1</td><td>e.g. 17HE08-1004S</td><td><a href="https://a.co/d/01aDeAVv">Amazon</a></td></tr>
-      <tr><td>Lead screw</td><td>Tr5&times;2, 200&nbsp;mm</td><td class="num">1</td><td>5&nbsp;mm diameter, 2&nbsp;mm lead</td><td>&mdash;</td></tr>
-      <tr><td>Flexible coupler</td><td>5&nbsp;mm to 5&nbsp;mm</td><td class="num">1</td><td>Typically sold in packs of 5</td><td><a href="https://a.co/d/09h9NzoO">Amazon</a></td></tr>
-      <tr><td>Ball bearing</td><td>For 5&nbsp;mm shaft</td><td class="num">1</td><td>Typically sold in packs of 10</td><td><a href="https://a.co/d/06K10vdw">Amazon</a></td></tr>
-      <tr><td>Guide rods</td><td>5&nbsp;mm steel</td><td class="num">2</td><td>Typically sold in packs of 4</td><td><a href="https://a.co/d/0anF5HXp">Amazon</a></td></tr>
-      <tr><td>Linear bearings</td><td>For 5&nbsp;mm rods</td><td class="num">2</td><td>Typically sold in packs of 4</td><td><a href="https://a.co/d/02iWVns9">Amazon</a></td></tr>
-      <tr><td>Thumb screws</td><td>Clamp / retention</td><td class="num">2</td><td>Typically sold in packs of 4</td><td><a href="https://a.co/d/0e2IChD0">Amazon</a></td></tr>
-      <tr><td>Fasteners</td><td>M3 screws and nuts</td><td class="num">16</td><td>&mdash;</td><td>&mdash;</td></tr>
-      <tr><td>ToF distance sensor</td><td>Adafruit VL53L4CD (product 5396)</td><td class="num">1</td><td>Plunger position for retract/purge travel limits; &#36;14.95</td><td><a href="https://www.digikey.com/en/products/detail/adafruit-industries-llc/5396/16129669">DigiKey</a></td></tr>
-      <tr><td>Printed parts</td><td>From the Fusion model</td><td class="num">6</td><td>3D-printed</td><td><a href="https://a360.co/4k8qCy1">CAD</a></td></tr>
-      <tr><td>Foam insert</td><td>Square pad at the glass clamp</td><td class="num">1</td><td>Holds the barrel without over-tightening (which can change barrel dimensions) while limiting slip</td><td>&mdash;</td></tr>
-    </tbody>
-  </table>
-  </div>
+  <details class="bom">
+    <summary>Bill of materials (12 items)</summary>
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Item</th><th>Spec</th><th class="num">Qty</th><th>Notes</th><th>Link</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>All-glass syringe</td><td>Gufastoe GF24112007, ~50&nbsp;mL, 28.85&nbsp;mm ID</td><td class="num">1</td><td>~&#36;10 mid-grade glass</td><td><a href="https://a.co/d/0b6s0TLs">Amazon</a></td></tr>
+        <tr><td>Stepper motor</td><td>NEMA&nbsp;17 pancake, 1.8&deg;, 1&nbsp;A, 17&nbsp;N&middot;cm, 23&nbsp;mm body</td><td class="num">1</td><td>e.g. 17HE08-1004S</td><td><a href="https://a.co/d/01aDeAVv">Amazon</a></td></tr>
+        <tr><td>Lead screw</td><td>Tr5&times;2, 200&nbsp;mm</td><td class="num">1</td><td>5&nbsp;mm diameter, 2&nbsp;mm lead</td><td><a href="https://a.co/d/04Rr5YfC">Amazon</a></td></tr>
+        <tr><td>Flexible coupler</td><td>5&nbsp;mm to 5&nbsp;mm</td><td class="num">1</td><td>Typically sold in packs of 5</td><td><a href="https://a.co/d/09h9NzoO">Amazon</a></td></tr>
+        <tr><td>Ball bearing</td><td>For 5&nbsp;mm shaft</td><td class="num">1</td><td>Typically sold in packs of 10</td><td><a href="https://a.co/d/06K10vdw">Amazon</a></td></tr>
+        <tr><td>Guide rods</td><td>5&nbsp;mm steel</td><td class="num">2</td><td>Typically sold in packs of 4</td><td><a href="https://a.co/d/0anF5HXp">Amazon</a></td></tr>
+        <tr><td>Linear bearings</td><td>For 5&nbsp;mm rods</td><td class="num">2</td><td>Typically sold in packs of 4</td><td><a href="https://a.co/d/02iWVns9">Amazon</a></td></tr>
+        <tr><td>Thumb screws</td><td>Clamp / retention</td><td class="num">2</td><td>Typically sold in packs of 4</td><td><a href="https://a.co/d/0e2IChD0">Amazon</a></td></tr>
+        <tr><td>Fasteners</td><td>M3 screws and nuts</td><td class="num">16</td><td>&mdash;</td><td>&mdash;</td></tr>
+        <tr><td>ToF distance sensor</td><td>Adafruit VL53L4CD (product 5396)</td><td class="num">1</td><td>Plunger position for retract/purge travel limits; &#36;14.95</td><td><a href="https://www.digikey.com/en/products/detail/adafruit-industries-llc/5396/16129669">DigiKey</a></td></tr>
+        <tr><td>Printed parts</td><td>From the Fusion model</td><td class="num">6</td><td>PLA, 4 walls, cubic infill</td><td><a href="https://a360.co/4k8qCy1">CAD</a></td></tr>
+        <tr><td>Foam insert</td><td>Square pad at the glass clamp</td><td class="num">1</td><td>Holds the barrel without over-tightening (which can change barrel dimensions) while limiting slip</td><td>&mdash;</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </details>
 </section>
 
 <!-- ===================================================== RESULTS -->
@@ -213,12 +220,12 @@
 
   <figure>
     <div id="plot-trials" class="plot"></div>
-    <figcaption><b>Figure 2.</b> Single-trial volume in acquisition order. The dashed vertical line marks the solenoid reservoir refill (25&nbsp;to&nbsp;50&nbsp;mL). The dotted horizontal line is the Droplet nominal volume from drive geometry. The solenoid declines nearly linearly within each fill. Droplet has no trend (slope <span data-r="droplet.stats.trend.slope" data-f="f4"></span>&nbsp;&micro;L/trial).</figcaption>
+    <figcaption><b>Figure 3.</b> Single-trial volume in acquisition order. The dashed vertical line marks the solenoid reservoir refill (25&nbsp;to&nbsp;50&nbsp;mL). The dotted horizontal line is the Droplet nominal volume from drive geometry. The solenoid declines nearly linearly within each fill. Droplet has no trend (slope <span data-r="droplet.stats.trend.slope" data-f="f4"></span>&nbsp;&micro;L/trial).</figcaption>
   </figure>
 
   <figure>
     <div id="plot-dist" class="plot"></div>
-    <figcaption><b>Figure 3.</b> Distributions of single-trial volume. Solenoid segments are shown separately because the refill changes the operating point.</figcaption>
+    <figcaption><b>Figure 4.</b> Distributions of single-trial volume. Solenoid segments are shown separately because the refill changes the operating point.</figcaption>
   </figure>
 
   <div class="table-wrap">
@@ -253,14 +260,14 @@
   </div>
   <figure>
     <div id="plot-phase" class="plot"></div>
-    <figcaption><b>Figure 4.</b> Droplet trials grouped by trial index modulo <i>P</i>. Bars show group means and points show individual trials. This analysis is exploratory: four periods were tested, the starting rotor phase is unknown, and there are only 40 trials, so it generates a hypothesis rather than confirming one.</figcaption>
+    <figcaption><b>Figure 5.</b> Droplet trials grouped by trial index modulo <i>P</i>. Bars show group means and points show individual trials. This analysis is exploratory: four periods were tested, the starting rotor phase is unknown, and there are only 40 trials, so it generates a hypothesis rather than confirming one.</figcaption>
   </figure>
 </section>
 
 <!-- ===================================================== SIMULATION -->
 <section id="simulation">
   <h2>4. Expected result with a 10&nbsp;mL syringe</h2>
-  <p>The pump controls how far the plunger moves, and the delivered volume is that distance times the barrel's cross-sectional area. A 10&nbsp;mL glass barrel (16.06&nbsp;mm ID) has about a third of the area of the current 28.77&nbsp;mm barrel. To deliver the same ~4.5&nbsp;&micro;L reward, the plunger must therefore travel about 3.2&times; farther (<span id="sim-steps10"></span> microsteps instead of 48).</p>
+  <p>The pump controls how far the plunger moves, and the delivered volume is that distance times the barrel's cross-sectional area. A 10&nbsp;mL glass barrel (16.06&nbsp;mm ID) has about a third of the area of the current 28.85&nbsp;mm barrel. To deliver the same ~4.5&nbsp;&micro;L reward, the plunger must therefore travel about 3.2&times; farther (<span id="sim-steps10"></span> microsteps instead of 48).</p>
   <p>If Droplet's variability is a roughly fixed positioning error at the plunger on each dispense (stick-slip, backlash, microstep error), then that same error costs about a third as much liquid in the narrower barrel. The SD, and therefore the CV, at the same reward size would fall by about the same factor. This is a best-case estimate: if part of the error grows with travel distance, or comes from the measurement rather than the pump, the improvement would be smaller.</p>
 
   <div class="table-wrap">
@@ -274,7 +281,7 @@
 
   <figure>
     <div id="plot-sim" class="plot"></div>
-    <figcaption><b>Figure 5.</b> Measured Droplet trials (ticks) and the fitted spread for the current syringe, compared with the expected spread for a 10&nbsp;mL barrel delivering the same mean volume.</figcaption>
+    <figcaption><b>Figure 6.</b> Measured Droplet trials (ticks) and the fitted spread for the current syringe, compared with the expected spread for a 10&nbsp;mL barrel delivering the same mean volume.</figcaption>
   </figure>
 </section>
 
@@ -292,10 +299,10 @@
   <p>A positive-displacement pump is only as precise as its barrel and seal. Disposable plastic syringes, which we tried first, gave very large trial-to-trial variance because of their construction and elastomeric stoppers, which compress and stick before they slide. The mid-grade all-glass syringe used here (~$10) has a rigid barrel and good plunger mechanics, and its ~50&nbsp;mL capacity covers long sessions without refilling. Hamilton gas-tight syringes, used by Cruz et al. <a href="#ref-cruz">[1]</a>, are the precision tier, but they suit small volumes and cost roughly an order of magnitude more. The foam clamp pad completes the choice: it holds the glass barrel securely without the over-tightening that can distort it.</p>
 
   <h3>5.3 Relation to the literature</h3>
-  <p>Droplet's CV of <span data-r="droplet.stats.cv" data-f="pct"></span> at ~4.5&nbsp;&micro;L, on a 50&nbsp;mL-class barrel, is a large improvement over the solenoid on the same bench. Cruz et al. report single-trial CVs of roughly 5&ndash;14% across 0.33&ndash;10&nbsp;&micro;L with Hamilton 5 and 10&nbsp;mL glass syringes <a href="#ref-cruz">[1]</a>. The main difference between the two pumps is the syringe and the volume per step it sets, not the drive concept, so with a similarly sized glass syringe we expect similar single-trial results; Section 4's ~4.5% estimate for a 10&nbsp;mL barrel falls at the better end of their range. Droplet reaches this with a much shorter build: six printed parts and a handful of off-the-shelf components, against Cruz's acrylic plates, Hamilton-specific holders, and ~81-line mechanical BOM. Dedicated positive-displacement dispensers such as PipeJet (&lt;2% <a href="#ref-streule">[9]</a>) remain a separate engineering class. Like Cruz et al., we treat trial-resolved precision and within-session stability, rather than bulk accuracy, as the figures of merit for reward delivery.</p>
+  <p>Droplet's CV of <span data-r="droplet.stats.cv" data-f="pct"></span> at ~4.5&nbsp;&micro;L, on a 50&nbsp;mL-class barrel, is a large improvement over the solenoid on the same bench. Cruz et al. report single-trial CVs of roughly 5&ndash;14% across 0.33&ndash;10&nbsp;&micro;L with Hamilton 5 and 10&nbsp;mL glass syringes <a href="#ref-cruz">[1]</a>. The main difference between the two pumps is the syringe and the volume per step it sets, not the drive concept, so with a similarly sized glass syringe we expect similar single-trial results; Section 4's ~4.4% estimate for a 10&nbsp;mL barrel falls at the better end of their range. Droplet reaches this with a much shorter build: six printed parts and a handful of off-the-shelf components, against Cruz's acrylic plates, Hamilton-specific holders, and ~81-line mechanical BOM. Dedicated positive-displacement dispensers such as PipeJet (&lt;2% <a href="#ref-streule">[9]</a>) remain a separate engineering class. Like Cruz et al., we treat trial-resolved precision and within-session stability, rather than bulk accuracy, as the figures of merit for reward delivery.</p>
 
   <h3>5.4 Future improvements</h3>
-  <p>Because the electronics run a timer-driven, ramp-free step train on a TMC2209, the remaining variance is mechanical. The clearest next step is a 10&nbsp;mL glass barrel at matched volume (Section 4). Smaller refinements include dispensing in whole full steps (the exploratory phase pattern in Figure 4 points to microstep error), a backlash take-up move after retraction, lubricated guide rods <a href="#ref-leuthner">[6]</a>, and a stiffer carriage to limit compliance <a href="#ref-zeng">[8]</a>.</p>
+  <p>Because the electronics run a timer-driven, ramp-free step train on a TMC2209, the remaining variance is mechanical. The clearest next step is a 10&nbsp;mL glass barrel at matched volume (Section 4). Smaller refinements include a Tr5&times;1 lead screw (half the current 2&nbsp;mm lead, so half the volume per step), dispensing in whole full steps (the exploratory phase pattern in Figure 5 points to microstep error), a backlash take-up move after retraction, lubricated guide rods <a href="#ref-leuthner">[6]</a>, and a stiffer carriage to limit compliance <a href="#ref-zeng">[8]</a>.</p>
 </section>
 
 <!-- ===================================================== LIMITATIONS -->

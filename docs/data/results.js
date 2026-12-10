@@ -6,14 +6,14 @@ window.RESULTS = {
  "tube_id_mm": 1.0,
  "ul_per_mm": 0.7853981633974483,
  "mechanics": {
-  "barrel_id_50ml_mm": 28.77,
+  "barrel_id_50ml_mm": 28.85,
   "barrel_id_10ml_mm": 16.06,
-  "area_50ml_mm2": 650.0841914803758,
+  "area_50ml_mm2": 653.7045628543727,
   "area_10ml_mm2": 202.57272173685806,
-  "area_ratio_10_to_50": 0.3116099797405597,
+  "area_ratio_10_to_50": 0.3098842095461794,
   "lead_mm": 2.0,
   "usteps_per_rev": 12800,
-  "ul_per_ustep_50ml": 0.10157565491880872,
+  "ul_per_ustep_50ml": 0.10214133794599574,
   "ul_per_ustep_10ml": 0.031651987771384074
  },
  "droplet": {
@@ -249,8 +249,8 @@ window.RESULTS = {
    "full_steps_per_rev": 200,
    "lead_mm": 2.0,
    "travel_mm": 0.0075,
-   "nominal_ul": 4.875631436102818,
-   "accuracy": 0.9262470920371868,
+   "nominal_ul": 4.902784221407796,
+   "accuracy": 0.9211173153034631,
    "full_steps_per_dispense": 0.75
   },
   "phase": [

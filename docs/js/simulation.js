@@ -18,7 +18,7 @@
 
   const pct = (v) => `${(100 * v).toFixed(1)}%`;
   const rows = [
-    ["Barrel inner diameter", "28.77 mm", "16.06 mm"],
+    ["Barrel inner diameter", "28.85 mm", "16.06 mm"],
     ["Volume per microstep", `${M.ul_per_ustep_50ml.toFixed(3)} µL`, `${M.ul_per_ustep_10ml.toFixed(3)} µL`],
     ["Microsteps per reward", `${BASE_STEPS}`, `${steps10}`],
     ["Mean reward", `${current.mean.toFixed(2)} µL`, `${tenMl.mean.toFixed(2)} µL`],
@@ -38,7 +38,7 @@
   for (let x = 0; x <= 9; x += 0.02) xs.push(x);
   const traces = [
     {
-      x: xs, y: normalCurve(current, xs), mode: "lines", name: `Current 28.77 mm (CV ${pct(current.cv)})`,
+      x: xs, y: normalCurve(current, xs), mode: "lines", name: `Current 28.85 mm (CV ${pct(current.cv)})`,
       line: { color: COLORS.current, width: 2 }, fill: "tozeroy", fillcolor: COLORS.current + "22", hoverinfo: "skip",
     },
     {
