@@ -197,6 +197,42 @@
       `P=${P}: η²=${ph.eta2.toFixed(2)}, F=${ph.F.toFixed(2)}, permutation p=${ph.p_perm.toFixed(3)}`;
   }
 
+  function drawPlastic() {
+    const p = R.plastic;
+    const y = p.ul;
+    const x = range1(y.length);
+    const pairX = p.pairs.flatMap((q) => [q.trial, q.trial + 1, null]);
+    const pairY = p.pairs.flatMap((q) => [q.first_ul, q.next_ul, null]);
+    const traces = [
+      {
+        x, y, name: "60 mL plastic", mode: "lines+markers",
+        line: { color: "#888", width: 1 }, marker: { size: 6, color: "#888" },
+        hovertemplate: "trial %{x}<br>%{y:.2f} µL<extra></extra>",
+      },
+      {
+        x: pairX, y: pairY, name: "stick-slip pair", mode: "lines+markers",
+        line: { color: COLORS.solenoid, width: 2.5 }, marker: { size: 9, color: COLORS.solenoid },
+        hovertemplate: "trial %{x}<br>%{y:.2f} µL<extra>pair</extra>",
+      },
+    ];
+    const layout = Object.assign({}, BASE_LAYOUT, {
+      xaxis: { title: "Trial", gridcolor: COLORS.grid, zeroline: false },
+      yaxis: { title: "Volume (µL)", gridcolor: COLORS.grid, rangemode: "tozero" },
+      shapes: [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: p.stats.mean, y1: p.stats.mean, line: { color: "#555", dash: "dash", width: 1 } }],
+    });
+    Plotly.react("plot-plastic", traces, layout, PLOT_CONFIG);
+  }
+
+  function fillPlasticTable() {
+    document.querySelector("#plastic-table tbody").innerHTML = R.plastic.pairs.map((q) => `
+      <tr>
+        <td>${q.trial}–${q.trial + 1}</td>
+        <td class="num">${q.first_ul.toFixed(2)}</td>
+        <td class="num">${q.next_ul.toFixed(2)}</td>
+        <td class="num">${q.pair_mean_ul.toFixed(2)}</td>
+      </tr>`).join("");
+  }
+
   function drawAll() {
     drawTrials();
     drawDist();
@@ -205,7 +241,12 @@
 
   bindText();
   fillStatsTable();
+  fillPlasticTable();
   drawAll();
+  // Plotly cannot size a plot inside a closed <details>.
+  document.getElementById("plastic-fold").addEventListener("toggle", (e) => {
+    if (e.target.open) drawPlastic();
+  });
   document.querySelectorAll('input[name="valmode"]').forEach((el) => el.addEventListener("change", drawAll));
   document.getElementById("show-fits").addEventListener("change", drawTrials);
   document.getElementById("phase-period").addEventListener("change", drawPhase);

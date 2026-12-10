@@ -61,7 +61,7 @@
 <section id="background">
   <h2>1. Background</h2>
   <p>Most behavioral rigs deliver water or sucrose by briefly opening a solenoid valve beneath a raised reservoir. Volume is then set indirectly by opening time, and it depends on reservoir height, fill level, tubing resistance, and valve dynamics. Cruz et al. showed that gravity-fed Lee valves drift over days while a stepper-driven syringe pump holds its calibration for at least a month <a href="#ref-cruz">[1]</a>. Positive-displacement pumps replace the time-based dose with a commanded plunger travel, so the delivered volume becomes a property of the mechanics: lead-screw pitch, step resolution, barrel area, and how rigidly the drive train transmits motion to the fluid.</p>
-  <p>Open-source syringe pumps are well established <a href="#ref-wijnen">[3]</a><a href="#ref-booeshaghi">[4]</a>, but most report bulk accuracy (many dispenses averaged) rather than trial-to-trial precision. Bulk averaging hides exactly the variance an animal experiences on each trial. Following Cruz et al., we therefore report <b>single-trial</b> volumes.</p>
+  <p>Open-source syringe pumps are well established <a href="#ref-wijnen">[3]</a><a href="#ref-booeshaghi">[4]</a>, but they are commonly built around disposable plastic syringes, and most report bulk accuracy (many dispenses averaged) rather than trial-to-trial precision. Bulk averaging hides exactly the variance an animal experiences on each trial, and with plastic syringes that variance comes largely from the syringe itself (Section 5.3). Following Cruz et al., we therefore report <b>single-trial</b> volumes.</p>
 
   <h3>Related work</h3>
   <div class="table-wrap">
@@ -291,7 +291,23 @@
   <p>The small shortfall against the geometric prediction is consistent and therefore calibratable; it could come from the true lead or barrel dimensions, compliance, or the measurement. The trial-to-trial spread is more interesting. Because each dispense is less than one full step, phase-dependent microstep error (current-table nonlinearity, detent torque, static friction) would make trial volume repeat with the electrical phase, which is what the modulo-8 grouping in Figure 5 suggests. With 40 trials and four periods tested, this is a hypothesis for the next run rather than a finding.</p>
 
   <h3>5.3 Syringe selection</h3>
-  <p>A positive-displacement pump is only as precise as its barrel and seal. Disposable plastic syringes, which we tried first, gave very large trial-to-trial variance because of their construction and elastomeric stoppers, which compress and stick before they slide. The mid-grade all-glass syringe used here (~$10) has a rigid barrel and good plunger mechanics, and its ~50&nbsp;mL capacity covers long sessions without refilling. Hamilton gas-tight syringes, used by Cruz et al. <a href="#ref-cruz">[1]</a>, are the precision tier, but they suit small volumes and cost roughly an order of magnitude more. The foam clamp pad completes the choice: it holds the glass barrel securely without the over-tightening that can distort it.</p>
+  <p>A positive-displacement pump is only as precise as its barrel and seal. Disposable plastic syringes, which we tried first, delivered erratically: their elastomeric stoppers compress and stick before they slide, producing the stick-slip pattern shown below. The mid-grade all-glass syringe used here (~$10) has a rigid barrel and good plunger mechanics, and its ~50&nbsp;mL capacity covers long sessions without refilling. Hamilton gas-tight syringes, used by Cruz et al. <a href="#ref-cruz">[1]</a>, are the precision tier, but they suit small volumes and cost roughly an order of magnitude more. The foam clamp pad completes the choice: it holds the glass barrel securely without the over-tightening that can distort it.</p>
+  <details class="fold" id="plastic-fold">
+    <summary>Pilot: stick-slip in a 60&nbsp;mL plastic syringe</summary>
+    <p>An earlier run used the same Droplet drive and firmware with a 60&nbsp;mL disposable plastic syringe, read in a 2&nbsp;&micro;L/mm capillary (<span data-r="plastic.stats.n"></span> trials, mean <span data-r="plastic.stats.mean" data-f="ul2"></span>, CV <span data-r="plastic.stats.cv" data-f="pct"></span>). The CV alone is not the problem; it is at roughly six times Droplet's dose. The pattern is: an unusually large delivery is immediately followed by an unusually small one, and each pair averages close to the run mean. The drive commands the same step count every trial, so this overshoot-and-compensate behavior points to the plunger storing elastic energy and releasing it (stick-slip) rather than to the motor or control. By the same criterion, the glass syringe showed no such pairs.</p>
+    <figure>
+      <div id="plot-plastic" class="plot"></div>
+      <figcaption><b>Figure 7.</b> Plastic-syringe pilot in trial order. Highlighted pairs are trials more than <span data-r="plastic.stick_slip_z"></span>&nbsp;SD above the mean followed immediately by one more than <span data-r="plastic.stick_slip_z"></span>&nbsp;SD below. The dashed line is the run mean. Values are uncorrected (no run total was recorded); data in <code>archive/Plastic_60mL_syringe.csv</code>.</figcaption>
+    </figure>
+    <div class="table-wrap">
+    <table id="plastic-table">
+      <thead>
+        <tr><th>Trials</th><th class="num">First (&micro;L)</th><th class="num">Next (&micro;L)</th><th class="num">Pair mean (&micro;L)</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    </div>
+  </details>
 
   <h3>5.4 Relation to the literature</h3>
   <p>Droplet's CV of <span data-r="droplet.stats.cv" data-f="pct"></span> at ~4.5&nbsp;&micro;L, on a 50&nbsp;mL-class barrel, is a large improvement over the solenoid on the same bench. Cruz et al. report single-trial CVs of roughly 5&ndash;14% across 0.33&ndash;10&nbsp;&micro;L with Hamilton 5 and 10&nbsp;mL glass syringes <a href="#ref-cruz">[1]</a>. The main difference between the two pumps is the syringe and the volume per step it sets, not the drive concept, so with a similarly sized glass syringe we expect similar single-trial results; Section 4's ~4.4% estimate for a 10&nbsp;mL barrel falls at the better end of their range. Droplet reaches this with a much shorter build: six printed parts and a handful of off-the-shelf components, against Cruz's acrylic plates, Hamilton-specific holders, and ~81-line mechanical BOM. Dedicated positive-displacement dispensers such as PipeJet (&lt;2% <a href="#ref-streule">[9]</a>) remain a separate engineering class. Like Cruz et al., we treat trial-resolved precision and within-session stability, rather than bulk accuracy, as the figures of merit for reward delivery.</p>

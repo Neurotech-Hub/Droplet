@@ -19,7 +19,8 @@ analysis/    analyze.py -> docs/data/results.js
 docs/        GitHub Pages site (static HTML + Plotly.js, no build step)
 hardware/    mechanical BOM (CAD: https://a360.co/4k8qCy1)
 notes/       literature notes
-archive/     pilot report with the earlier, larger-ID tubing (not used)
+archive/     pilot report with the earlier, larger-ID tubing (not used);
+             Plastic_60mL_syringe.csv: 60 mL plastic syringe pilot, mm in a 2 µL/mm capillary
 ```
 
 ## Regenerating results

@@ -17,6 +17,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
+ARCHIVE_DIR = ROOT / "archive"
 OUT_FILE = ROOT / "docs" / "data" / "results.js"
 
 SEED = 20261210
@@ -32,6 +33,10 @@ FULL_STEPS_PER_REV = 200
 LEAD_MM = 2.0
 BARREL_ID_50ML_MM = 28.85
 BARREL_ID_10ML_MM = 16.06
+
+# Plastic-syringe pilot: 60 mL disposable syringe, read in a capillary
+PLASTIC_UL_PER_MM = 2.0
+STICK_SLIP_Z = 1.5
 
 
 def read_run(path):
@@ -169,6 +174,32 @@ def process(name, path, rng):
     return run
 
 
+def process_plastic(path, rng):
+    """Plastic-syringe pilot: no run total was recorded, so values are uncorrected.
+
+    A stick-slip pair is a trial more than STICK_SLIP_Z SD above the mean
+    followed immediately by one more than STICK_SLIP_Z SD below it.
+    """
+    lines = [ln.strip().lstrip("\ufeff") for ln in path.read_text(encoding="utf-8").splitlines()]
+    mm = [float(ln) for ln in lines if ln]
+    ul = np.array(mm) * PLASTIC_UL_PER_MM
+    z = (ul - ul.mean()) / ul.std(ddof=1)
+    pairs = [
+        {"trial": i + 1, "first_ul": float(ul[i]), "next_ul": float(ul[i + 1]),
+         "pair_mean_ul": float((ul[i] + ul[i + 1]) / 2)}
+        for i in range(len(ul) - 1)
+        if z[i] > STICK_SLIP_Z and z[i + 1] < -STICK_SLIP_Z
+    ]
+    return {
+        "file": f"archive/{path.name}",
+        "ul_per_mm": PLASTIC_UL_PER_MM,
+        "stick_slip_z": STICK_SLIP_Z,
+        "ul": ul.tolist(),
+        "stats": summarize(ul, rng),
+        "pairs": pairs,
+    }
+
+
 def main():
     rng = np.random.default_rng(SEED)
     droplet = process("Droplet syringe pump (48 microsteps)", DATA_DIR / "Droplet_48steps.csv", rng)
@@ -203,6 +234,7 @@ def main():
         "full_steps_per_dispense": DROPLET_STEPS / MICROSTEPS,
     }
     droplet["phase"] = phase_analysis(droplet["corrected_ul"], [2, 4, 8, 16], rng)
+    plastic = process_plastic(ARCHIVE_DIR / "Plastic_60mL_syringe.csv", rng)
 
     results = {
         "generated": date.today().isoformat(),
@@ -223,6 +255,7 @@ def main():
         },
         "droplet": droplet,
         "solenoid": solenoid,
+        "plastic": plastic,
     }
 
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
@@ -250,6 +283,12 @@ def main():
     print(f"Droplet nominal {nominal_ul:.3f} uL, accuracy {100 * droplet['nominal']['accuracy']:.1f}%")
     for ph in droplet["phase"]:
         print(f"  phase period {ph['period']:>2}: eta2={ph['eta2']:.2f} p_perm={ph['p_perm']:.4f}")
+    ps = plastic["stats"]
+    print(
+        f"Plastic 60 mL pilot: n={ps['n']} mean={ps['mean']:.2f} uL sd={ps['sd']:.2f} cv={100 * ps['cv']:.1f}%"
+    )
+    for p in plastic["pairs"]:
+        print(f"  pair {p['trial']}-{p['trial'] + 1}: {p['first_ul']:.2f} -> {p['next_ul']:.2f} (mean {p['pair_mean_ul']:.2f})")
     print(f"Wrote {OUT_FILE.relative_to(ROOT)}")
 
 
