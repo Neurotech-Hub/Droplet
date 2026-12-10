@@ -188,14 +188,14 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 
 .table-wrap { overflow-x: auto; }
 
-details.bom {
+details.fold {
   margin: 12px 0 4px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--panel);
 }
 
-details.bom > summary {
+details.fold > summary {
   font-family: var(--sans);
   font-size: 15px;
   cursor: pointer;
@@ -204,9 +204,9 @@ details.bom > summary {
   color: var(--text);
 }
 
-details.bom > summary::-webkit-details-marker { display: none; }
+details.fold > summary::-webkit-details-marker { display: none; }
 
-details.bom > summary::before {
+details.fold > summary::before {
   content: "▸";
   display: inline-block;
   width: 1em;
@@ -214,9 +214,17 @@ details.bom > summary::before {
   transition: transform 0.15s ease;
 }
 
-details.bom[open] > summary::before { transform: rotate(90deg); }
+details.fold[open] > summary::before { transform: rotate(90deg); }
 
-details.bom .table-wrap {
+details.fold > p {
+  margin: 0;
+  padding: 12px 14px;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 8px 8px;
+}
+
+details.fold .table-wrap {
   padding: 0 10px 10px;
   background: var(--bg);
   border-top: 1px solid var(--border);
