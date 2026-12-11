@@ -16,7 +16,7 @@ Pack sizes are what the linked listings typically sell; **Qty needed** is what o
 | Thumb screws | For syringe / clamp retention | 2 | Sold in packs of 4 | [Amazon](https://a.co/d/0e2IChD0) |
 | Fasteners | M3 screws and nuts | 16 | — | — |
 | ToF distance sensor | Adafruit VL53L4CD (product 5396) | 1 | $14.95; plunger position for retract/purge travel limits | [DigiKey](https://www.digikey.com/en/products/detail/adafruit-industries-llc/5396/16129669) |
-| Printed parts | Structural parts from the Fusion model | 6 | PLA, 4 walls, cubic infill | [CAD](https://a360.co/4k8qCy1) |
+| Printed parts | Structural parts from the Fusion model | 6 | PLA, 4 walls, cubic infill; <2 g support | [CAD](https://a360.co/4k8qCy1) |
 | Foam insert | Square pad between clamp and glass barrel | 1 | Soft clamp: resists slip without over-tightening the glass (over-tightening can change barrel dimensions) | — |
 
 Amazon links are convenience references and may change over time.
